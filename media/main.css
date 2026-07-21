@@ -1,0 +1,356 @@
+:root {
+    --bg-primary: var(--vscode-sideBar-background, #1e1e1e);
+    --fg-primary: var(--vscode-sideBar-foreground, #cccccc);
+    --accent: var(--vscode-button-background, #0e639c);
+    --accent-hover: var(--vscode-button-hoverBackground, #1177bb);
+    --border: var(--vscode-sideBar-border, #333333);
+    --input-bg: var(--vscode-input-background, #252526);
+    --input-fg: var(--vscode-input-foreground, #cccccc);
+    --card-bg: var(--vscode-editorWidget-background, #252526);
+    --success: #4ec9b0;
+    --error: #f14c4c;
+    --warning: #cca700;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
+    font-size: var(--vscode-font-size, 13px);
+    color: var(--fg-primary);
+    background-color: var(--bg-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.setup, .chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px;
+    gap: 12px;
+}
+
+h2 {
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stop-btn {
+    background-color: var(--error);
+    color: #ffffff;
+    border: none;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.stop-btn:hover {
+    opacity: 0.9;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--fg-primary);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+label {
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+input[type="password"], input[type="text"], select, textarea {
+    background-color: var(--input-bg);
+    color: var(--input-fg);
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: inherit;
+    width: 100%;
+}
+
+button.primary {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+button.primary:hover {
+    background-color: var(--accent-hover);
+}
+
+button.secondary {
+    background-color: transparent;
+    color: var(--fg-primary);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.settings {
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings .row {
+    display: flex;
+    gap: 6px;
+}
+
+.settings .row button {
+    flex: 1;
+    font-size: 11px;
+    padding: 4px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.welcome {
+    color: #888888;
+    text-align: center;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 6px;
+    max-width: 95%;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.message.assistant {
+    align-self: flex-start;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+}
+
+.message.error {
+    align-self: center;
+    background-color: rgba(241, 76, 76, 0.15);
+    color: var(--error);
+    border: 1px solid var(--error);
+    font-size: 12px;
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 8px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+
+.timeline-item .icon {
+    font-size: 12px;
+}
+
+.timeline-item.status-running .icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.timeline-item.status-success {
+    color: var(--success);
+}
+
+.timeline-item.status-error {
+    color: var(--error);
+}
+
+.timeline-item .label {
+    font-weight: 500;
+}
+
+.timeline-item .detail {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.approval-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--warning);
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.approval-card h4 {
+    color: var(--warning);
+}
+
+.approval-card pre {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    overflow-x: auto;
+}
+
+.approval-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.changed-files-panel {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.files-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+.file-type {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+.badge-create .file-type { background-color: rgba(78, 201, 176, 0.2); color: #4ec9b0; }
+.badge-edit .file-type { background-color: rgba(14, 99, 156, 0.3); color: #569cd6; }
+.badge-delete .file-type { background-color: rgba(241, 76, 76, 0.2); color: #f14c4c; }
+
+.file-path {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-actions button {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--fg-primary);
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.composer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.composer-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status {
+    font-size: 11px;
+    color: #888888;
+    text-align: center;
+}
+
+.danger-sm {
+    background-color: transparent;
+    color: var(--error);
+    border: 1px solid var(--error);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+}

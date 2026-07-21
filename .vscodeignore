@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+src/test/**
+out/test/**
+backend/**
+node_modules/**
+**/*.map
+CODEX_AGENT_IMPLEMENTATION.md
+tsconfig.json
+*.vsix

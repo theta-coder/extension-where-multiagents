@@ -1,0 +1,8 @@
+node_modules/
+out/
+*.vsix
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.venv/
+backend/venv/
+.DS_Store

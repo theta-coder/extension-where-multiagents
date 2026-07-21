@@ -1,0 +1,87 @@
+{
+  "name": "multi-agent-coder",
+  "displayName": "Gemini Coder Chat",
+  "description": "A Codex-style Gemini coding chat for VS Code with dynamic model discovery and secure one-time API key setup.",
+  "version": "2.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onView:multiAgentCoderView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multiAgentCoderSidebar",
+          "title": "Multi-Agent Coder",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "multiAgentCoderSidebar": [
+        {
+          "id": "multiAgentCoderView",
+          "name": "Multi-Agent Coder",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "multiAgentCoder.openPanel",
+        "title": "Multi-Agent Coder: Open Panel"
+      }
+    ],
+    "configuration": {
+      "title": "Gemini Coding Agent",
+      "properties": {
+        "geminiCodingAgent.maxToolIterations": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum Gemini tool-loop iterations per task."
+        },
+        "geminiCodingAgent.maxFilesPerTask": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of distinct workspace files an agent task may change."
+        },
+        "geminiCodingAgent.maxReadFileBytes": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 1000,
+          "maximum": 2000000,
+          "description": "Maximum number of bytes readable from a single workspace file."
+        },
+        "geminiCodingAgent.exclude": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["**/.git/**", "**/node_modules/**", "**/dist/**", "**/out/**", "**/.env*", "**/*.pem", "**/*.key"],
+          "description": "Workspace glob patterns excluded from agent access."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
